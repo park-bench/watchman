@@ -274,3 +274,4 @@
 * Verify the initial frame skip count is recognized.
 * Program kinda resets after there hasn't been motion for a long time and everything above works when motion is reintroduced.
 
+* With a landscape frame and email_image_width set to 1, verify that the attached JPEG is 1x1 and the subprocess keeps running.

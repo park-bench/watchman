@@ -411,9 +411,9 @@ class WatchmanSubprocess():
             # depth is discarded
             current_image_height, current_image_width, depth = frame['rotated_image'].shape
             if desired_image_width < current_image_width:
-                # Images are scaled proportionally.
-                desired_image_height = int(desired_image_width * (current_image_height /
-                                                                  current_image_width))
+                # OpenCV requires a positive height even when scaling rounds down to zero.
+                scale = current_image_height / current_image_width
+                desired_image_height = max(1, int(desired_image_width * scale))
                 small_frame = cv2.resize(frame['rotated_image'],
                                          (desired_image_width, desired_image_height))
             else:
